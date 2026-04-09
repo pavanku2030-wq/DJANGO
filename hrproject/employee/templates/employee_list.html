@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee List</title>
+</head>
+<body>
+
+    <h1>Employees with Salary > ₹50,000</h1>
+
+    {% if employees %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date of Hiring</th>
+                <th>Job Title</th>
+                <th>Salary</th>
+            </tr>
+
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.phone }}</td>
+                <td>{{ employee.date_of_hiring }}</td>
+                <td>{{ employee.job_title }}</td>
+                <td>{{ employee.salary }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No employees found with salary greater than ₹50,000.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'add_employee' %}">Add New Employee</a>
+
+</body>
+</html>

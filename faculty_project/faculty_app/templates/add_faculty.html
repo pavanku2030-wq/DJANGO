@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Faculty</title>
+</head>
+<body>
+    <h2>Add Faculty Details</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Faculty</button>
+    </form>
+
+    <br>
+    <a href="{% url 'list_cse_faculty' %}">View CSE Faculty</a>
+</body>
+</html>

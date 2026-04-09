@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deleted Students</title>
+</head>
+<body>
+
+    <h2>Deleted Students (Not Paid Exam Fee)</h2>
+
+    {% if deleted_students %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Name</th>
+                <th>USN</th>
+                <th>Status</th>
+            </tr>
+
+            {% for student in deleted_students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.usn }}</td>
+                <td>Not Paid</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No unpaid students were deleted.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'students' %}">Back to Students List</a>
+
+</body>
+</html>

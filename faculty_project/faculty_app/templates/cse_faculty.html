@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSE Faculty</title>
+</head>
+<body>
+
+    <h1>CSE Professors</h1>
+
+    {% if faculty %}
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Branch</th>
+            </tr>
+
+            {% for f in faculty %}
+            <tr>
+                <td>{{ f.name }}</td>
+                <td>{{ f.faculty_id }}</td>
+                <td>{{ f.title }}</td>
+                <td>{{ f.branch }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No CSE faculty found.</p>
+    {% endif %}
+
+</body>
+</html>

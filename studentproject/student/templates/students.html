@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students List</title>
+</head>
+<body>
+
+    <h2>Students List</h2>
+
+    {% if students %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Name</th>
+                <th>USN</th>
+                <th>Semester</th>
+                <th>Exam Fee Status</th>
+            </tr>
+
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.usn }}</td>
+                <td>{{ student.sem }}</td>
+                <td>
+                    {% if student.exam_fee_status %}
+                        Paid
+                    {% else %}
+                        Not Paid
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No students found.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'add_student' %}">Add New Student</a>
+
+    <br><br>
+    <a href="{% url 'delete_unpaid' %}">
+        <button>Delete Unpaid Students</button>
+    </a>
+
+</body>
+</html>

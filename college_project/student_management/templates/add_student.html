@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+<h1>Add Student</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <p>
+        USN:<br>
+        {{ form.usn }}
+        {{ form.usn.errors }}
+    </p>
+
+    <p>
+        Name:<br>
+        {{ form.name }}
+    </p>
+
+    <p>
+        Department:<br>
+        {{ form.department }}
+    </p>
+
+    <p>
+        Grade:<br>
+        {{ form.grade }}
+    </p>
+
+    <button type="submit">Add Student</button>
+</form>
+
+{% if success %}
+<p style="color:green;">{{ success }}</p>
+{% endif %}
+
+<br>
+<a href="{% url 'list_students' %}">View Students</a>
+<br>
+<a href="{% url 'update_student' %}">Update Student</a>
+
+</body>
+</html>
